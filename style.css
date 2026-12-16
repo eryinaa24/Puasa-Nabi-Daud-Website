@@ -1,0 +1,106 @@
+/* =========================================================================
+TEMA MERAH JAMBU CAIR (LIGHT PINK) — PUASA NABI DAUD AS
+========================================================================= */
+
+:root {
+--blush-50: #fff5f7;
+--blush-100: #ffe4ec;
+--blush-200: #fecdd8;
+--blush-300: #fda4ba;
+--blush-400: #fb7195;
+--blush-500: #f43f71;
+--blush-600: #e11d59;
+--blush-950: #4c0519;
+}
+
+/* Tetapan Asas & Tatalan Lancar */
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Latar Belakang Gradien Merah Jambu Cair */
+.bg-pink-theme {
+background: linear-gradient(
+180deg,
+#fdf2f8 0%,
+rgba(255, 241, 242, 0.85) 50%,
+rgba(252, 231, 243, 0.78) 100%
+);
+}
+
+/* Fon Tulisan Arab (Niat & Doa Berbuka) */
+.font-arabic {
+font-family: 'Amiri', Georgia, serif;
+}
+
+/* Digit Jam Seragam (Elak Teks Bergetar Setiap Saat) */
+.clock-digits {
+font-variant-numeric: tabular-nums;
+}
+
+/* Animasi Masuk Modal Matlamat */
+@keyframes modalPopIn {
+0% {
+opacity: 0;
+transform: translateY(12px) scale(0.97);
+}
+100% {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+}
+
+.modal-panel {
+animation: modalPopIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Animasi Lembut Untuk Hiasan Latar Belakang */
+@keyframes gentleFloat {
+0%, 100% {
+transform: translateY(0px);
+}
+50% {
+transform: translateY(-8px);
+}
+}
+
+.blob-glow {
+animation: gentleFloat 7s ease-in-out infinite;
+}
+
+/* Kesan Sentuhan Halus Pada Kad Kalendar Boleh Klik */
+#calendar-grid button:not(:disabled):active {
+transform: scale(0.96);
+}
+
+/* Fokus Kebolehcapaian Bertemakan Rose */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+outline: 2px solid var(--blush-500);
+outline-offset: 2px;
+}
+
+/* Bar Tatal Tersuai (Custom Scrollbar) Bertema Pink Cair */
+::-webkit-scrollbar {
+width: 10px;
+height: 10px;
+}
+
+::-webkit-scrollbar-track {
+background: var(--blush-50);
+}
+
+::-webkit-scrollbar-thumb {
+background: var(--blush-300);
+border-radius: 9999px;
+border: 2px solid var(--blush-50);
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: var(--blush-400);
+}
