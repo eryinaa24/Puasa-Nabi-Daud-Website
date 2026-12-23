@@ -105,6 +105,78 @@
         </div>
     </div>
 
+    <!-- Modal Rekod Tempoh Haid (Khusus Untuk Muslimah) -->
+    <div id="haid-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-rose-950/40 backdrop-blur-sm">
+        <div class="modal-panel relative w-full max-w-lg bg-gradient-to-b from-white via-pink-50/95 to-fuchsia-50/90 border border-fuchsia-200 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-rose-900/20 space-y-5 max-h-[90vh] overflow-y-auto">
+            <!-- Butang Tutup Modal Haid -->
+            <button id="close-haid-modal-btn" type="button" aria-label="Tutup tetingkap haid" class="absolute top-4 right-4 p-2 rounded-xl bg-fuchsia-100/80 hover:bg-fuchsia-200/80 text-fuchsia-800 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Tajuk Modal Haid -->
+            <div class="text-center space-y-2 pt-1">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-fuchsia-400 to-pink-500 text-white flex items-center justify-center shadow-md shadow-fuchsia-300/60">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-fuchsia-100 text-fuchsia-800 text-xs font-bold">Mod Muslimah • Perlindungan Streak</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-rose-950 leading-snug">
+                    Rekod Tempoh Haid
+                </h3>
+                <p class="text-xs sm:text-sm text-rose-900/75">
+                    Masukkan <strong>tarikh mula</strong> dan <strong>tarikh akhir</strong> haid anda. Hari haid akan ditanda secara automatik dan <strong>tidak akan memutuskan streak</strong> puasa anda.
+                </p>
+            </div>
+
+            <!-- Borang Input Tarikh Mula & Akhir Haid -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-white/90 border border-fuchsia-200/80 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="space-y-1.5">
+                        <label for="haid-start-input" class="block text-xs font-bold text-rose-900">Tarikh Mula Haid</label>
+                        <input id="haid-start-input" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/80 border border-pink-200 text-sm font-semibold text-rose-950 focus:outline-none focus:ring-2 focus:ring-fuchsia-400">
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="haid-end-input" class="block text-xs font-bold text-rose-900">Tarikh Akhir Haid (Suci)</label>
+                        <input id="haid-end-input" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/80 border border-pink-200 text-sm font-semibold text-rose-950 focus:outline-none focus:ring-2 focus:ring-fuchsia-400 disabled:opacity-50 disabled:cursor-not-allowed">
+                    </div>
+                </div>
+
+                <!-- Pilihan Jika Masih Belum Suci -->
+                <label class="flex items-center gap-2.5 cursor-pointer select-none pt-1">
+                    <input id="haid-ongoing-checkbox" type="checkbox" class="w-4 h-4 rounded accent-fuchsia-600">
+                    <span class="text-xs sm:text-sm font-medium text-rose-900">Masih dalam tempoh haid (kemas kini tarikh akhir selepas suci)</span>
+                </label>
+
+                <!-- Mesej Ralat Pengesahan Borang -->
+                <p id="haid-form-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+                <button id="add-haid-btn" type="button" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-rose-500 hover:from-fuchsia-600 hover:to-rose-600 text-white font-bold text-sm shadow-md shadow-fuchsia-300/50 transition-all">
+                    + Simpan Rekod Haid
+                </button>
+            </div>
+
+            <!-- Senarai Rekod Haid Tersimpan -->
+            <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-fuchsia-700">Senarai Rekod Haid Anda</h4>
+                    <span id="haid-records-count" class="text-xs font-semibold text-rose-600">0 rekod</span>
+                </div>
+                <div id="haid-list-container" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                    <!-- Dijana secara dinamik oleh script.js -->
+                </div>
+            </div>
+
+            <!-- Nota Ringkas Fiqh -->
+            <p class="text-[11px] sm:text-xs text-fuchsia-900/80 bg-fuchsia-100/60 border border-fuchsia-200/70 rounded-2xl p-3 leading-relaxed">
+                <strong>Nota Fiqh:</strong> Wanita haid haram berpuasa dan tidak perlu qada bagi puasa sunat. Mengikut Mazhab Syafi'i, tempoh maksimum haid ialah 15 hari. Apabila sudah suci (mandi wajib), anda boleh terus menyambung jadual Puasa Nabi Daud.
+            </p>
+        </div>
+    </div>
+
     <!-- Bar Navigasi Atas -->
     <header class="sticky top-0 z-40 bg-pink-50/85 backdrop-blur-md border-b border-pink-200/70">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -303,13 +375,23 @@
                     <p class="text-sm sm:text-base text-rose-900/75 mt-1">Pilih tarikh mula dan tempoh sasaran anda. Bina streak puasa selang sehari secara konsisten!</p>
                 </div>
 
-                <!-- Butang Buka Modal Matlamat -->
-                <button id="open-goal-modal-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-rose-800 text-sm font-bold shadow-sm transition-colors self-start md:self-auto">
-                    <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                    </svg>
-                    Tukar Tempoh / Sasaran
-                </button>
+                <!-- Butang Kawalan Mod Haid & Matlamat Tempoh -->
+                <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+                    <button id="open-haid-modal-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-fuchsia-50/95 hover:bg-fuchsia-100 border border-fuchsia-200 text-fuchsia-900 text-sm font-bold shadow-sm transition-colors">
+                        <svg class="w-4 h-4 text-fuchsia-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                        <span>Rekod Haid</span>
+                        <span id="haid-btn-badge" class="hidden px-2 py-0.5 rounded-full bg-fuchsia-600 text-white text-[10px] font-bold leading-none"></span>
+                    </button>
+
+                    <button id="open-goal-modal-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-rose-800 text-sm font-bold shadow-sm transition-colors">
+                        <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                        </svg>
+                        Tukar Tempoh / Sasaran
+                    </button>
+                </div>
             </div>
 
             <!-- Papan Pemuka Statistik: Streak, Matlamat Tempoh & Jumlah Selesai -->
@@ -387,7 +469,7 @@
                         </div>
                     </div>
                     <div class="pt-2 border-t border-pink-100 text-xs font-medium text-rose-700">
-                        Hari berbuka & hari diharamkan puasa tidak memutuskan streak anda.
+                        Hari berbuka, tempoh haid & hari diharamkan puasa tidak memutuskan streak anda.
                     </div>
                 </div>
             </div>
@@ -436,6 +518,10 @@
                     <div class="flex items-center gap-2">
                         <span class="w-4 h-4 rounded-md bg-white border border-pink-200"></span>
                         <span>Hari Berbuka</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-fuchsia-100 border border-fuchsia-300"></span>
+                        <span>Tempoh Haid (Streak Dilindungi)</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="w-4 h-4 rounded-md bg-amber-100 border border-amber-300"></span>
@@ -605,6 +691,7 @@
                     <h3 class="text-lg font-bold text-rose-950">Perkara Perlu Dijaga</h3>
                     <ul class="text-sm text-rose-900/80 space-y-1.5 list-disc list-inside leading-relaxed">
                         <li><strong>Wajib berbuka</strong> pada 1 Syawal (Aidilfitri), 10 Zulhijjah (Aidiladha), serta Hari Tasyrik (11, 12, 13 Zulhijjah).</li>
+                        <li>Bagi wanita yang sedang <strong>haid atau nifas</strong>, haram berpuasa — gunakan ciri <strong>Rekod Haid</strong> agar streak kekal terpelihara.</li>
                         <li>Bagi isteri, hendaklah mendapat keizinan suami apabila suami berada bersamanya.</li>
                         <li>Jangan sampai menjejaskan kewajipan fardu atau kesihatan diri.</li>
                     </ul>
